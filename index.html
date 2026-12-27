@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JJ Enterprises | Phones, Laptops & Tablets</title>
+<meta name="description" content="JJ Enterprises, Alaba International Market. Quality phones, laptops and tablets.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#070707;color:#fff}
+a{text-decoration:none;color:inherit}.gold{color:#d4af37}
+header{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.92);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d4af3755}
+.logo{font-size:24px;font-weight:900}.logo span{color:#d4af37}
+.btn{display:inline-block;background:linear-gradient(135deg,#f6d365,#b8860b);color:#000;font-weight:800;padding:13px 20px;border-radius:30px;border:0;cursor:pointer}
+.btn.dark{background:#111;color:#fff;border:1px solid #d4af37}
+.hero{min-height:88vh;display:flex;align-items:center;padding:60px 5%;background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.35)),url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1600&auto=format&fit=crop') center/cover}
+.hero h1{font-size:clamp(42px,9vw,82px);line-height:.95;margin:10px 0}.hero p{font-size:19px;color:#eee;max-width:620px}
+.badge{color:#d4af37;letter-spacing:3px;font-weight:800}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+section{padding:55px 5%}h2{font-size:36px;margin:0 0 8px}.sub{color:#bbb}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:25px}
+.card{background:#111;border:1px solid #333;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px #000}
+.card img{width:100%;height:230px;object-fit:cover;display:block}
+.card .body{padding:18px}.price{color:#d4af37;font-size:24px;font-weight:900}.old{color:#888;text-decoration:line-through}
+.tag{display:inline-block;background:#d4af37;color:#000;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:800}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.filters button{padding:11px 18px;border-radius:25px;border:1px solid #d4af37;background:#000;color:#fff;cursor:pointer}
+.filters button.active{background:#d4af37;color:#000;font-weight:800}
+.reflect{position:relative;overflow:hidden}.reflect:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 48%,transparent 62%);transform:translateX(-120%);animation:shine 5s infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+.why{background:#0d0d0d}.why .card{padding:24px}
+footer{padding:35px 5%;border-top:1px solid #333;color:#bbb;text-align:center}
+.float{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;padding:15px 20px;border-radius:35px;font-weight:900;z-index:20;box-shadow:0 10px 30px #000}
+dialog{background:#111;color:#fff;border:1px solid #d4af37;border-radius:20px;width:min(94vw,520px);max-height:90vh;overflow:auto}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 14px;border-radius:10px;border:1px solid #444;background:#000;color:#fff}
+label{font-weight:700}.small{font-size:13px;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">JJ <span>ENTERPRISES</span></div>
+<a class="btn" href="https://wa.me/2347075437574?text=Hello%20JJ%20Enterprises%2C%20I%20need%20a%20gadget" target="_blank">Chat JJ</a>
+</header>
+
+<div class="hero">
+<div>
+<div class="badge">ALABA INTERNATIONAL MARKET, LAGOS</div>
+<h1>Phones.<br>Laptops.<br><span class="gold">Tablets.</span></h1>
+<p>Quality gadgets with clean reflection, honest price and trusted service. See product, chat JJ on WhatsApp, confirm availability and order.</p>
+<div class="actions">
+<a class="btn" href="#products">See Products</a>
+<a class="btn dark" href="https://whatsapp.com/channel/0029VbADc1K3WHTTTBmfxJ08" target="_blank">Join WhatsApp Channel</a>
+</div>
+</div>
+</div>
+
+<section>
+<h2>Shop by <span class="gold">Category</span></h2>
+<p class="sub">Choose wetin you need.</p>
+<div class="grid">
+<div class="card reflect"><img src="https://images.unsplash.com/photo-1592750475338-74cb14b21085?q=80&w=1000&auto=format&fit=crop"><div class="body"><h3>Phones</h3><p>Clean smartphones for every budget.</p><button class="btn" onclick="filterCat('Phones')">View Phones</button></div></div>
+<div class="card reflect"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=1000&auto=format&fit=crop"><div class="body"><h3>Laptops</h3><p>Work, school and business laptops.</p><button class="btn" onclick="filterCat('Laptops')">View Laptops</button></div></div>
+<div class="card reflect"><img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?q=80&w=1000&auto=format&fit=crop"><div class="body"><h3>Tablets</h3><p>Tablets for work, school and entertainment.</p><button class="btn" onclick="filterCat('Tablets')">View Tablets</button></div></div>
+</div>
+</section>
+
+<section id="products">
+<h2>Latest <span class="gold">Products</span></h2>
+<p class="sub" id="status">Loading products...</p>
+<div class="filters">
+<button class="active" onclick="filterCat('All',this)">All</button>
+<button onclick="filterCat('Phones',this)">Phones</button>
+<button onclick="filterCat('Laptops',this)">Laptops</button>
+<button onclick="filterCat('Tablets',this)">Tablets</button>
+</div>
+<div class="grid" id="productGrid"></div>
+</section>
+
+<section class="why">
+<h2>Why Buy From <span class="gold">JJ?</span></h2>
+<div class="grid">
+<div class="card"><h3>Trusted Market Presence</h3><p>Based at Alaba International Market, Lagos.</p></div>
+<div class="card"><h3>Real Product Pictures</h3><p>See the gadget before you order.</p></div>
+<div class="card"><h3>Fast WhatsApp Response</h3><p>Confirm price and availability directly with JJ.</p></div>
+</div>
+</section>
+
+<footer>
+<h3>JJ <span class="gold">ENTERPRISES</span></h3>
+<p>Phones, Laptops and Tablets<br>Alaba International Market, Lagos</p>
+<p><a class="gold" href="https://whatsapp.com/channel/0029VbADc1K3WHTTTBmfxJ08" target="_blank">WhatsApp Channel</a></p>
+<button class="btn dark" onclick="openAdmin()">Admin Room</button>
+<p class="small">Website by Ola</p>
+</footer>
+
+<a class="float" href="https://wa.me/2347075437574" target="_blank">WhatsApp JJ</a>
+
+<dialog id="admin">
+<h2>Admin Room</h2>
+<div id="loginBox">
+<label>Email</label><input id="email" type="email">
+<label>Password</label><input id="password" type="password">
+<button class="btn" onclick="login()">Login</button>
+</div>
+<form id="productForm" style="display:none" onsubmit="addProduct(event)">
+<label>Product name</label><input id="name" required>
+<label>Category</label>
+<select id="category"><option>Phones</option><option>Laptops</option><option>Tablets</option></select>
+<label>Price</label><input id="price" type="number" required>
+<label>Old price</label><input id="old_price" type="number">
+<label>Description</label><textarea id="description"></textarea>
+<label>Stock status</label>
+<select id="stock_status"><option>Available</option><option>Sold Out</option><option>Coming Soon</option></select>
+<label>Picture upload</label><input id="imageFile" type="file" accept="image/*">
+<label>Or picture link</label><input id="image_url">
+<label><input id="is_featured" type="checkbox" style="width:auto"> Featured product</label><br><br>
+<button class="btn">Publish Product</button>
+<button class="btn dark" type="button" onclick="logout()">Logout</button>
+</form>
+<p id="adminMsg"></p>
+<button class="btn dark" onclick="document.getElementById('admin').close()">Close</button>
+</dialog>
+
+<script>
+const SUPABASE_URL='https://mdmvjvqptmrgjtbytrkp.supabase.co';
+const SUPABASE_KEY='sb_publishable_IHs2XqAV8ZYgH_vwBGtvVw_l_okOph9';
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let allProducts=[];
+
+function money(n){return '₦'+Number(n||0).toLocaleString()}
+function showProducts(list){
+ const grid=document.getElementById('productGrid');
+ if(!list.length){grid.innerHTML='<div class="card"><div class="body"><h3>New stock loading</h3><p>Chat JJ on WhatsApp for current available gadgets and prices.</p><a class="btn" href="https://wa.me/2347075437574" target="_blank">Ask JJ</a></div></div>';return}
+ grid.innerHTML=list.map(p=>`
+ <div class="card reflect">
+ <img src="${p.image_url||p.media_url||'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1000&auto=format&fit=crop'}">
+ <div class="body">
+ <span class="tag">${p.category||'Gadget'}</span>
+ <h3>${p.name}</h3>
+ <p>${p.description||''}</p>
+ <p class="price">${money(p.price)} ${p.old_price?'<span class="old">'+money(p.old_price)+'</span>':''}</p>
+ <p>${p.stock_status||'Available'}</p>
+ <a class="btn" target="_blank" href="https://wa.me/2347075437574?text=${encodeURIComponent('Hello JJ Enterprises, I want '+p.name+' ('+money(p.price)+'). Is it available?')}">Order on WhatsApp</a>
+ </div></div>`).join('');
+}
+async function loadProducts(){
+ const {data,error}=await db.from('products').select('*').eq('is_published',true).order('sort_order',{ascending:true}).order('created_at',{ascending:false});
+ if(error){document.getElementById('status').textContent='Chat JJ for latest stock.';showProducts([]);return}
+ allProducts=data||[];
+ document.getElementById('status').textContent=allProducts.length?allProducts.length+' product(s) available':'New stock loading. Chat JJ for current prices.';
+ showProducts(allProducts);
+}
+function filterCat(cat,btn){
+ document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ showProducts(cat==='All'?allProducts:allProducts.filter(p=>(p.category||'').toLowerCase()===cat.toLowerCase()));
+ document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+function openAdmin(){document.getElementById('admin').showModal();checkUser()}
+async function checkUser(){
+ const {data}=await db.auth.getUser();
+ document.getElementById('loginBox').style.display=data.user?'none':'block';
+ document.getElementById('productForm').style.display=data.user?'block':'none';
+}
+async function login(){
+ const {error}=await db.auth.signInWithPassword({email:email.value,password:password.value});
+ document.getElementById('adminMsg').textContent=error?error.message:'Login successful';
+ checkUser();
+}
+async function logout(){await db.auth.signOut();checkUser()}
+async function addProduct(e){
+ e.preventDefault();
+ let img=image_url.value;
+ const file=imageFile.files[0];
+ if(file){
+  const path=Date.now()+'-'+file.name.replaceAll(' ','-');
+  const up=await db.storage.from('product-images').upload(path,file);
+  if(up.error){adminMsg.textContent='Picture upload error: '+up.error.message;return}
+  img=db.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+ }
+ const row={name:name.value,category:category.value,price:Number(price.value),old_price:old_price.value?Number(old_price.value):null,description:description.value,stock_status:stock_status.value,image_url:img,media_url:img,is_featured:is_featured.checked,is_published:true,sort_order:0};
+ const {error}=await db.from('products').insert(row);
+ adminMsg.textContent=error?error.message:'Product published successfully';
+ if(!error){e.target.reset();loadProducts()}
+}
+loadProducts();
+</script>
+</body>
+</html>
