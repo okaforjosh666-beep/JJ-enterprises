@@ -1393,6 +1393,19 @@
     renderCart();
     loadSettings().then(loadProducts);
     checkUser();
+  </script><script>
+const up=document.createElement('div');
+up.innerHTML='<label class="field">Or Upload Picture</label><input class="inp" type="file" accept="image/*">';
+pImg.parentNode.after(up);
+up.querySelector('input').onchange=async e=>{
+const f=e.target.files[0]; if(!f)return;
+toast('Uploading picture...');
+const path=Date.now()+'-'+f.name.replace(/\s+/g,'-');
+const {error}=await db.storage.from('product-images').upload(path,f);
+if(error)return toast(error.message,'err');
+pImg.value=db.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+toast('Picture uploaded');
+};
   </script>
 </body>
 </html>
